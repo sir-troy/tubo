@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tubo: Seller Profit Calculator for Shopee, Lazada and TikTok Shop</title>
+<meta name="description" content="Compare your profit per order on Shopee, Lazada, TikTok Shop, Zalora, Facebook/IG and your own website side by side. Free seller fee and margin calculator, runs in your browser.">
+<link rel="canonical" href="https://tubo.useful-indeed.com/">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="Tubo">
+<meta property="og:description" content="Compare your profit per order on Shopee, Lazada, TikTok Shop, Zalora, Facebook/IG and your own website side by side. Free seller fee and margin calculator, runs in your browser.">
+<meta property="og:url" content="https://tubo.useful-indeed.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tubo.useful-indeed.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4427223480429053"
+     crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=block">
+<link rel="stylesheet" href="useful-indeed/footer.css">
+<script src="version-log.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#121110);--card:light-dark(#fff,#1d1b19);--ink:light-dark(#1b1714,#f6efe6);--mute:light-dark(#6e655c,#a89d91);--line:light-dark(#eadfd2,#332e29);--sp:#ee4d2d;--lz:#1a2bc8;--tt:#00c2c7;--tp:#ff2a6d;--gold:#ffc21a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:900;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(100deg,var(--sp) 0 17%,var(--lz) 17% 34%,#111 34% 51%,#3a3a3a 51% 68%,#1877f2 68% 85%,#2f6b3a 85%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-block:clamp(28px,5vw,52px) 96px;position:relative;z-index:2}
+.hero h1{font-size:clamp(34px,6vw,58px);max-width:15ch;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hero p{max-width:56ch;margin:.7em 0 0;font-size:17px;opacity:.95}
+.pill{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:rgba(0,0,0,.28);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:700}
+.pill i{width:9px;height:9px;border-radius:50%;background:#3dff8a;box-shadow:0 0 0 0 #3dff8a;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}}
+.belt{position:absolute;left:0;right:0;bottom:0;height:78px;z-index:1}
+.belt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,#2a2622 0 22px,#3b3631 22px 44px);animation:roll 1s linear infinite}
+@keyframes roll{to{background-position:44px 0}}
+.box{position:absolute;bottom:16px;left:-80px;width:52px;height:42px;border-radius:6px;background:#d9a66a;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12);animation:ride 9s linear infinite}
+.box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:9px;margin-left:-4.5px;background:rgba(255,255,255,.55)}
+.box b{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:2px solid #fff}
+@keyframes ride{0%{transform:translateX(0) rotate(0)}100%{transform:translateX(calc(100vw + 160px)) rotate(0)}}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:28px;letter-spacing:-.02em;margin-bottom:18px}.brand svg{width:40px;height:40px;animation:spin 6s ease-in-out infinite}@keyframes spin{0%,80%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}.brand small{font-size:14px;font-weight:700;opacity:.85;letter-spacing:0}
+.tt-stripe{color:#fff;text-shadow:-2px -2px 0 var(--tt),2px 2px 0 var(--tp)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="logo.svg" alt="" width="40" height="40" style="border-radius:10px">Tubo <small>seller profit calculator</small></div>
+    <h1>Shopee, Lazada, <span class="tt-stripe">TikTok&nbsp;Shop</span> or your own: which sale keeps the most?</h1>
+    <p>Type your numbers once. Shopee, Lazada, TikTok Shop, Zalora, Facebook/IG selling and your own website take their cut side by side, and you see what's left in your pocket per order and per month.</p>
+    <span class="pill"><i></i>Zero data retention · nothing saved, nothing sent</span>
+  </div>
+  <div class="belt" id="belt" aria-hidden="true"></div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;margin-top:-56px;position:relative;z-index:3;padding-bottom:40px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 14px 40px -18px rgba(0,0,0,.35)}
+.panel h2{font-size:22px;margin-bottom:4px}
+.panel .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.f label{font-size:15px;font-weight:600}
+.f small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.f input,.f select{width:100%;height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 10px;text-align:right}
+.f select{text-align:left}
+.f input:focus{border-color:var(--gold)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:transparent;font-weight:800;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+</style>
+<main class="wrap main">
+  <section class="panel" aria-labelledby="in-h">
+    <h2 id="in-h">Your product</h2>
+    <p class="hint">Amounts are per order, in your currency.</p>
+    <div id="inputs"></div>
+    <div class="row2">
+      <button class="btn solid" id="ex">Load example</button>
+      <button class="btn" id="clr">Clear all</button>
+    </div>
+  </section>
+
+  <section aria-label="Results">
+<style>
+.winner{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 22px;margin-bottom:20px;box-shadow:0 14px 40px -18px rgba(0,0,0,.35);overflow:hidden;position:relative}
+.crown{width:64px;height:52px;flex:none}
+.crown.pop{animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-25deg)}100%{transform:scale(1) rotate(0)}}
+.winner h2{font-size:clamp(22px,3.2vw,32px)}
+.winner p{margin:2px 0 0;color:var(--mute)}
+.coin{position:absolute;top:-24px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c4,var(--gold) 45%,#c98a00);animation:fall 1.4s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(160px) rotate(540deg);opacity:0}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1100px) and (min-width:901px),(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.3,1.5,.5,1),box-shadow .4s}
+.card.win{transform:translateY(-6px);box-shadow:0 0 0 3px var(--gold),0 20px 40px -18px rgba(0,0,0,.45)}
+.top{padding:14px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top h3{font-size:22px}
+.badge{font-size:12px;font-weight:800;background:var(--gold);color:#1b1714;padding:3px 10px;border-radius:99px;opacity:0;transform:scale(.5);transition:.35s cubic-bezier(.3,1.7,.5,1)}
+.card.win .badge{opacity:1;transform:scale(1)}
+.sp .top{background:var(--sp)}.lz .top{background:linear-gradient(110deg,var(--lz),#f0157f)}.tt .top{background:#111;box-shadow:inset 0 -4px 0 var(--tt),inset 0 -8px 0 var(--tp)}
+.body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;gap:12px}
+.big{font-size:clamp(30px,3.4vw,40px);font-weight:900;line-height:1}
+.big.neg{color:#e0322b}
+.sub{color:var(--mute);font-size:14px}
+.flow{display:flex;height:30px;border-radius:10px;overflow:hidden;background:var(--line)}
+.flow span{height:100%;width:0;transition:width .8s cubic-bezier(.2,.9,.2,1)}
+.k-cost{background:#8f8478}.k-fee{background:repeating-linear-gradient(135deg,#e0322b 0 6px,#f05a4f 6px 12px)}.k-ship{background:#d9a66a}.k-profit{background:#1fbf6b}
+.legend{display:grid;gap:4px;font-size:14px}
+.legend div{display:flex;justify-content:space-between;gap:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.stats div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.stats b{display:block;font-size:18px}
+.stats small{color:var(--mute);font-size:13px}
+details.rates{border-top:1px dashed var(--line);padding-top:8px}
+details.rates summary{cursor:pointer;font-weight:800;font-size:14px;min-height:32px;display:flex;align-items:center}
+details.rates .f{grid-template-columns:minmax(0,1fr) 96px}
+</style>
+    <div class="winner" id="winner" aria-live="polite">
+      <svg class="crown" id="crown" viewBox="0 0 64 52" aria-hidden="true"><path d="M4 16l14 12L32 4l14 24 14-12-6 30H10z" fill="#ffc21a" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="34" r="4" fill="#ee4d2d"/><circle cx="19" cy="37" r="3" fill="#00c2c7"/><circle cx="45" cy="37" r="3" fill="#ff2a6d"/></svg>
+      <div><h2 id="w-h"></h2><p id="w-p"></p></div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="sub" style="margin-top:14px">Fee rates are sample starting points; marketplace fees change by country, category and campaign. Open "Fee rates" on each card and copy yours from Seller Centre.</p>
+  </section>
+</main>
+
+<style>
+.how{background:var(--ink);color:var(--bg);padding:40px 0}
+.how h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps div{border-top:4px solid var(--gold);padding-top:10px}
+.steps b{font-size:18px}
+.steps p{margin:.3em 0 0;opacity:.8;font-size:15px}
+footer{padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+<section class="how">
+  <div class="wrap">
+    <h2>How the maths works</h2>
+    <div class="steps">
+      <div><b>Fee base</b><p>Marketplace percentages apply to your selling price minus any voucher you fund yourself.</p></div>
+      <div><b>Fees + tax</b><p>Commission, payment and programme fees, plus the fixed per-order fee, then tax charged on those fees.</p></div>
+      <div><b>Profit</b><p>Price minus voucher, fees, product cost, shipping you pay, packaging and ad spend per order.</p></div>
+      <div><b>Break-even</b><p>The lowest price where profit hits zero with the same costs and rates; aim above it.</p></div>
+    </div>
+  </div>
+</section>
+<div class="ui-disc"><p>Runs only in this browser tab. Close it and every number is gone. Facebook / IG assumes a GCash or Maya-style payment fee; own website adds a sample fixed fee per order for hosting. Not affiliated with any platform named here.</p></div>
+
+<script>
+{
+const P=[
+ {id:'sp',name:'Shopee',c:10,p:2.24,g:6,x:0,t:12},
+ {id:'lz',name:'Lazada',c:8,p:2.24,g:4,x:0,t:12},
+ {id:'tt',name:'TikTok Shop',c:6,p:3,g:4,x:0,t:12},
+ {id:'zl',name:'Zalora',c:20,p:0,g:0,x:0,t:12,bg:'#3a3a3a'},
+ {id:'fb',name:'Facebook / IG',c:0,p:2.5,g:0,x:0,t:0,bg:'#1877f2'},
+ {id:'ow',name:'Own website',c:0,p:3.5,g:0,x:15,t:0,bg:'#2f6b3a'}
+];
+const RL=[['c','Commission','%'],['p','Payment / transaction / gateway','%'],['g','Programme (free shipping, cashback)','%'],['x','Fixed fee per order',''],['t','Tax on fees','%']];
+const IN=[
+ ['cur','Currency','',null],
+ ['price','Selling price','what the buyer pays for the item',499],
+ ['cost','Product cost','buying or making it',180],
+ ['ship','Shipping you pay','after platform subsidy',20],
+ ['pack','Packaging','box, tape, insert card',12],
+ ['vou','Your voucher','discount you fund',30],
+ ['ads','Ad spend per order','total ads ÷ orders',35],
+ ['qty','Orders per month','for the monthly total',300]
+];
+const CUR=['₱','RM','S$','฿','₫','Rp','$','NT$'];
+const $=s=>document.querySelector(s);
+const v=id=>{const n=parseFloat($('#'+id).value);return isFinite(n)?n:0};
+
+$('#inputs').innerHTML=IN.map(([id,l,s,d])=>`<div class="f"><label for="${id}">${l}${s?`<small>${s}</small>`:''}</label>${id==='cur'?`<select id="cur">${CUR.map(c=>`<option>${c}</option>`).join('')}</select>`:`<input id="${id}" type="number" inputmode="decimal" min="0" step="any" value="${d}">`}</div>`).join('')+'<p class="hint" style="margin:8px 0 0">Example numbers loaded. Replace with yours.</p>';
+
+$('#cards').innerHTML=P.map(p=>`<article class="card ${p.id}" id="c-${p.id}">
+ <div class="top"${p.bg?` style="background:${p.bg}"`:''}><h3>${p.name}</h3><span class="badge">Best pick</span></div>
+ <div class="body">
+  <div><div class="sub">Profit per order</div><div class="big num" id="${p.id}-pr">0</div><div class="sub num" id="${p.id}-mg"></div></div>
+  <div class="flow" aria-hidden="true"><span class="k-cost" id="${p.id}-b0"></span><span class="k-ship" id="${p.id}-b1"></span><span class="k-fee" id="${p.id}-b2"></span><span class="k-profit" id="${p.id}-b3"></span></div>
+  <div class="legend num" id="${p.id}-lg"></div>
+  <div class="stats num"><div><small>Per month</small><b id="${p.id}-mo">0</b></div><div><small>Break-even price</small><b id="${p.id}-be">0</b></div></div>
+  <details class="rates"><summary>Fee rates</summary>${RL.map(([k,l,u])=>`<div class="f"><label for="${p.id}-${k}">${l}${u?' ('+u+')':''}</label><input id="${p.id}-${k}" type="number" inputmode="decimal" min="0" step="any" value="${p[k]}"></div>`).join('')}</details>
+ </div></article>`).join('');
+
+const fmt=n=>{const c=$('#cur').value,big=['₫','Rp'].includes(c);return (n<0?'−':'')+c+' '+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:big?0:2,maximumFractionDigits:big?0:2})};
+const anim=new Map();
+function tick(el,to){
+ const from=anim.get(el)??0;anim.set(el,to);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=fmt(to);return}
+ const t0=performance.now();
+ const f=t=>{const k=Math.min(1,(t-t0)/650),e=1-(1-k)**3;el.textContent=fmt(from+(to-from)*e);if(k<1&&anim.get(el)===to)requestAnimationFrame(f)};
+ requestAnimationFrame(f);
+}
+let lastWin='';
+function calc(){
+ const price=v('price'),vou=v('vou'),base=Math.max(0,price-vou),own=v('cost')+v('ship')+v('pack')+v('ads'),q=v('qty');
+ const R=P.map(p=>{
+  const r=k=>v(p.id+'-'+k);
+  const rate=(r('c')+r('p')+r('g'))/100,tx=1+r('t')/100;
+  const fee=(base*rate+r('x'))*tx;
+  const prof=base-fee-own;
+  const den=1-rate*tx;
+  const be=den>0?(own+r('x')*tx)/den+vou:NaN;
+  return {p,fee,prof,be,mg:base>0?prof/base*100:0};
+ });
+ R.forEach(({p,fee,prof,be,mg})=>{
+  const pr=$('#'+p.id+'-pr');tick(pr,prof);pr.classList.toggle('neg',prof<0);
+  $('#'+p.id+'-mg').textContent=base>0?`${mg.toFixed(1)}% margin on ${fmt(base)} received`:'Enter a selling price';
+  tick($('#'+p.id+'-mo'),prof*q);
+  $('#'+p.id+'-be').textContent=isFinite(be)?fmt(be):'n/a';
+  const tot=Math.max(base,v('cost')+v('ship')+v('pack')+v('ads')+fee)||1;
+  const parts=[v('cost'),v('ship')+v('pack')+v('ads'),fee,Math.max(0,prof)];
+  parts.forEach((x,i)=>$('#'+p.id+'-b'+i).style.width=(x/tot*100)+'%');
+  $('#'+p.id+'-lg').innerHTML=[['k-cost','Product cost',v('cost')],['k-ship','Shipping, packing, ads',v('ship')+v('pack')+v('ads')],['k-fee','Marketplace fees',fee],['k-profit','Kept',prof]].map(([c,l,x])=>`<div><span><i class="${c}"></i>${l}</span><span>${fmt(x)}</span></div>`).join('');
+ });
+ const best=[...R].sort((a,b)=>b.prof-a.prof)[0],second=[...R].sort((a,b)=>b.prof-a.prof)[1];
+ P.forEach(p=>$('#c-'+p.id).classList.toggle('win',p===best.p&&best.prof>0));
+ if(best.prof<=0){$('#w-h').textContent='No platform makes a profit yet';$('#w-p').textContent='Raise the price above the break-even shown on each card, or trim costs.';lastWin='';return}
+ $('#w-h').textContent=best.p.name+' keeps the most';
+ $('#w-p').textContent=`${fmt(best.prof-second.prof)} more per order than ${second.p.name}, about ${fmt((best.prof-second.prof)*q)} a month.`;
+ if(lastWin!==best.p.id){lastWin=best.p.id;const c=$('#crown');c.classList.remove('pop');void c.getBBox();c.classList.add('pop');rain()}
+}
+function rain(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const w=$('#winner');
+ for(let i=0;i<14;i++){const s=document.createElement('span');s.className='coin';s.style.left=(Math.random()*95)+'%';s.style.animationDelay=(Math.random()*.5)+'s';w.appendChild(s);setTimeout(()=>s.remove(),2200)}
+}
+const belt=$('#belt'),cols=['#ee4d2d','#1a2bc8','#00c2c7'];
+for(let i=0;i<6;i++){const b=document.createElement('div');b.className='box';b.style.animationDelay=(-i*1.5)+'s';b.innerHTML=`<b style="background:${cols[i%3]}"></b>`;belt.appendChild(b)}
+document.addEventListener('input',e=>{if(e.target.matches('input,select'))calc()});
+$('#ex').onclick=()=>{IN.forEach(([id,,,d])=>{if(d!=null)$('#'+id).value=d});P.forEach(p=>RL.forEach(([k])=>$('#'+p.id+'-'+k).value=p[k]));calc()};
+$('#clr').onclick=()=>{IN.forEach(([id,,,d])=>{if(d!=null)$('#'+id).value=''});calc()};
+calc();
+}
+</script>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <span class="ui-foot-kick">More small, free tools</span>
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+    <div class="ui-foot-side">
+      <nav class="ui-foot-nav" aria-label="Site"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+      <div class="ui-foot-act"><button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button></div>
+      <div class="ui-foot-copy">&copy; <span data-ui-year>2026</span> useful-indeed &middot; runs in your browser</div>
+    </div>
+  </div>
+</footer>
+<script src="useful-indeed/badge.js" defer></script>
+</body>
+</html>
